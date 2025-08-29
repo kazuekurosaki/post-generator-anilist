@@ -473,8 +473,48 @@
             const hashtag = media.genres && media.genres.length > 0 ? 
                 media.genres.map(genre => `#${genre.replace(/\s+/g, '')}`).join(' ') : 'N/A';
             
-            // Generate HTML post
-            const postHTML = `
+            // Generate HTML post - Dipisah sesuai permintaan
+            const postHTML = generateHTMLPost(
+                title,
+                titleSynonyms,
+                titleJapanese,
+                titleEnglish,
+                titleRomaji,
+                description,
+                coverImageExtraLarge,
+                genres,
+                startDate,
+                endDate,
+                staffStory,
+                staffIllustration,
+                staff,
+                source,
+                hashtag
+            );
+            
+            // Display preview
+            preview.innerHTML = postHTML;
+        }
+        
+        // Function to generate HTML post (dipisah dari fungsi utama)
+        function generateHTMLPost(
+            title,
+            titleSynonyms,
+            titleJapanese,
+            titleEnglish,
+            titleRomaji,
+            description,
+            coverImageExtraLarge,
+            genres,
+            startDate,
+            endDate,
+            staffStory,
+            staffIllustration,
+            staff,
+            source,
+            hashtag
+        ) {
+            return `
 <!--[ Thumbnail ]-->
 <div class="separator" style="clear: both;"><a href="${coverImageExtraLarge}" style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" height="200" data-original-height="800" data-original-width="600" src="${coverImageExtraLarge}"/></a></div>
 
@@ -493,7 +533,7 @@
 <div class="bixbox bxcl epcheck" id="clwd">
   <script>
     clwd.run('${title}');
-                </scr` + `ipt>
+  </scr` + `ipt>
   
 <script>
   /*<![CDATA[*/
@@ -524,9 +564,6 @@
   
 </div> 
             `;
-            
-            // Display preview
-            preview.innerHTML = postHTML;
         }
         
         // Helper Functions
