@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anilist Post Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             box-sizing: border-box;
@@ -13,18 +14,22 @@
         }
         
         body {
-            background-color: #f5f5f5;
+            background: linear-gradient(135deg, #1a1c2d, #2d3257);
             color: #333;
             line-height: 1.6;
             padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
         
         .container {
             max-width: 1200px;
-            margin: 0 auto;
+            width: 100%;
             background: white;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             overflow: hidden;
         }
         
@@ -33,11 +38,13 @@
             color: white;
             padding: 30px;
             text-align: center;
+            position: relative;
         }
         
         h1 {
             font-size: 2.5rem;
             margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
         }
         
         .subtitle {
@@ -45,28 +52,38 @@
             opacity: 0.9;
         }
         
+        .logo {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 2rem;
+            color: white;
+        }
+        
         .content {
             display: flex;
             flex-wrap: wrap;
-            padding: 20px;
+            padding: 30px;
         }
         
         .search-section {
             flex: 1;
             min-width: 300px;
-            padding: 20px;
+            padding: 25px;
             background: #f9f9f9;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-right: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
         
         .preview-section {
             flex: 2;
             min-width: 400px;
-            padding: 20px;
+            padding: 25px;
             border: 1px solid #eee;
-            border-radius: 8px;
+            border-radius: 10px;
             background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
         
         .form-group {
@@ -82,54 +99,62 @@
         
         input[type="text"] {
             width: 100%;
-            padding: 12px;
+            padding: 14px;
             border: 1px solid #ddd;
-            border-radius: 4px;
+            border-radius: 6px;
             font-size: 16px;
-            transition: border 0.3s;
+            transition: all 0.3s;
         }
         
         input[type="text"]:focus {
             border-color: #6e45e2;
             outline: none;
-            box-shadow: 0 0 5px rgba(110, 69, 226, 0.3);
+            box-shadow: 0 0 8px rgba(110, 69, 226, 0.4);
         }
         
         button {
             background: #6e45e2;
             color: white;
             border: none;
-            padding: 12px 20px;
-            border-radius: 4px;
+            padding: 14px 20px;
+            border-radius: 6px;
             cursor: pointer;
             font-size: 16px;
             font-weight: 600;
-            transition: background 0.3s;
+            transition: all 0.3s;
             width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
         }
         
         button:hover {
             background: #5734cf;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(110, 69, 226, 0.3);
         }
         
         .result-container {
             margin-top: 20px;
-            padding: 15px;
-            background: #f9f9f9;
+            padding: 20px;
+            background: white;
             border-radius: 8px;
             border: 1px solid #eee;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
         }
         
         .result-title {
             font-weight: 600;
             margin-bottom: 10px;
             color: #6e45e2;
+            font-size: 1.2rem;
         }
         
         .preview {
             max-height: 500px;
             overflow-y: auto;
-            padding: 15px;
+            padding: 20px;
             background: #f9f9f9;
             border-radius: 8px;
             border: 1px solid #eee;
@@ -137,7 +162,7 @@
         }
         
         .copy-btn {
-            margin-top: 15px;
+            margin-top: 20px;
             background: #28a745;
         }
         
@@ -154,11 +179,12 @@
             max-width: 100%;
             height: auto;
             border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
         
         #synopsis {
             margin: 20px 0;
-            padding: 15px;
+            padding: 20px;
             background: #f0f0f0;
             border-radius: 8px;
             position: relative;
@@ -174,7 +200,7 @@
         
         .bixbox {
             margin-top: 20px;
-            padding: 15px;
+            padding: 20px;
             background: #f0f0f0;
             border-radius: 8px;
         }
@@ -185,22 +211,26 @@
         
         #scInput {
             margin-bottom: 15px;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
         }
         
         .loading {
             display: none;
             text-align: center;
-            padding: 20px;
+            padding: 30px;
         }
         
         .spinner {
             border: 4px solid rgba(0, 0, 0, 0.1);
             border-left: 4px solid #6e45e2;
             border-radius: 50%;
-            width: 30px;
-            height: 30px;
+            width: 40px;
+            height: 40px;
             animation: spin 1s linear infinite;
-            margin: 0 auto;
+            margin: 0 auto 15px;
         }
         
         @keyframes spin {
@@ -214,6 +244,16 @@
             margin-top: 20px;
             color: #666;
             font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .info-box {
+            background: #e9f7fe;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-size: 0.9rem;
         }
         
         @media (max-width: 768px) {
@@ -225,12 +265,19 @@
                 margin-right: 0;
                 margin-bottom: 20px;
             }
+            
+            h1 {
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
+            <div class="logo">
+                <i class="fas fa-film"></i>
+            </div>
             <h1>Anilist Post Generator</h1>
             <p class="subtitle">Generate post HTML dari data Anilist API</p>
         </header>
@@ -238,11 +285,17 @@
         <div class="content">
             <div class="search-section">
                 <div class="form-group">
-                    <label for="animeId">Anilist ID Anime/Manga:</label>
+                    <label for="animeId"><i class="fas fa-search"></i> Anilist ID Anime/Manga:</label>
                     <input type="text" id="animeId" placeholder="Masukkan ID (contoh: 1, 5, 101922)">
                 </div>
                 
-                <button id="fetchBtn">Ambil Data</button>
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i> Anda dapat menemukan ID dengan mencari judul anime/manga di Anilist dan melihat angka di URL.
+                </div>
+                
+                <button id="fetchBtn">
+                    <i class="fas fa-download"></i> Ambil Data
+                </button>
                 
                 <div class="loading" id="loading">
                     <div class="spinner"></div>
@@ -250,180 +303,178 @@
                 </div>
                 
                 <div class="result-container" id="resultContainer" style="display: none;">
-                    <div class="result-title">Data Berhasil Diambil!</div>
-                    <p>Judul: <span id="resultTitle">-</span></p>
-                    <p>Format: <span id="resultFormat">-</span></p>
-                    <p>Status: <span id="resultStatus">-</span></p>
+                    <div class="result-title"><i class="fas fa-check-circle"></i> Data Berhasil Diambil!</div>
+                    <p><strong>Judul:</strong> <span id="resultTitle">-</span></p>
+                    <p><strong>Format:</strong> <span id="resultFormat">-</span></p>
+                    <p><strong>Status:</strong> <span id="resultStatus">-</span></p>
                 </div>
             </div>
             
             <div class="preview-section">
-                <h2>Preview Post</h2>
+                <h2><i class="fas fa-eye"></i> Preview Post</h2>
                 <div class="preview" id="preview">
                     <p>Preview akan muncul di sini setelah data diambil.</p>
                 </div>
                 
-                <button class="copy-btn" id="copyBtn" style="display: none;">Salin Kode HTML</button>
+                <button class="copy-btn" id="copyBtn" style="display: none;">
+                    <i class="fas fa-copy"></i> Salin Kode HTML
+                </button>
             </div>
         </div>
         
         <footer>
-            <p>Tools Generator Post Anilist &copy; 2023</p>
+            <p>Tools Generator Post Anilist &copy; 2023 - Dibuat dengan <i class="fas fa-heart" style="color: #e91e63;"></i></p>
         </footer>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const fetchBtn = document.getElementById('fetchBtn');
-            const copyBtn = document.getElementById('copyBtn');
-            const loading = document.getElementById('loading');
-            const resultContainer = document.getElementById('resultContainer');
-            const preview = document.getElementById('preview');
+        // DOM Elements
+        const fetchBtn = document.getElementById('fetchBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const loading = document.getElementById('loading');
+        const resultContainer = document.getElementById('resultContainer');
+        const preview = document.getElementById('preview');
+        const animeIdInput = document.getElementById('animeId');
+        
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', initApp);
+        
+        // Initialize Application
+        function initApp() {
+            fetchBtn.addEventListener('click', fetchData);
+            copyBtn.addEventListener('click', copyHTML);
             
-            // Fungsi untuk mengambil data dari Anilist API
-            fetchBtn.addEventListener('click', function() {
-                const animeId = document.getElementById('animeId').value.trim();
-                
-                if (!animeId) {
-                    alert('Masukkan ID Anime/Manga terlebih dahulu!');
-                    return;
-                }
-                
-                loading.style.display = 'block';
-                resultContainer.style.display = 'none';
-                copyBtn.style.display = 'none';
-                preview.innerHTML = '<p>Mengambil data...</p>';
-                
-                // Query GraphQL untuk mengambil data dari Anilist
-                const query = `
-                    query ($id: Int) {
-                        Media (id: $id) {
-                            id
-                            title {
-                                romaji
-                                english
-                                native
-                            }
-                            synonyms
-                            description
-                            coverImage {
-                                extraLarge
-                            }
-                            genres
-                            tags {
-                                name
-                            }
-                            startDate {
-                                year
-                                month
-                                day
-                            }
-                            endDate {
-                                year
-                                month
-                                day
-                            }
-                            format
-                            status
-                            source
-                            staff {
-                                edges {
-                                    node {
-                                        name {
-                                            full
-                                        }
-                                        role
+            // Add example ID for testing
+            animeIdInput.value = "1";
+        }
+        
+        // Fetch Data from Anilist API
+        async function fetchData() {
+            const animeId = animeIdInput.value.trim();
+            
+            if (!animeId) {
+                alert('Masukkan ID Anime/Manga terlebih dahulu!');
+                return;
+            }
+            
+            showLoading();
+            hideResult();
+            hideCopyButton();
+            
+            try {
+                const media = await fetchAnilistData(animeId);
+                displayResult(media);
+                generatePostHTML(media);
+                showCopyButton();
+            } catch (error) {
+                showError(error);
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        // Fetch Anilist Data
+        async function fetchAnilistData(id) {
+            const query = `
+                query ($id: Int) {
+                    Media (id: $id) {
+                        id
+                        title {
+                            romaji
+                            english
+                            native
+                        }
+                        synonyms
+                        description
+                        coverImage {
+                            extraLarge
+                        }
+                        genres
+                        tags {
+                            name
+                        }
+                        startDate {
+                            year
+                            month
+                            day
+                        }
+                        endDate {
+                            year
+                            month
+                            day
+                        }
+                        format
+                        status
+                        source
+                        staff {
+                            edges {
+                                node {
+                                    name {
+                                        full
                                     }
+                                    role
                                 }
                             }
                         }
                     }
-                `;
-                
-                const variables = {
-                    id: parseInt(animeId)
-                };
-                
-                // Konfigurasi request ke Anilist API
-                const options = {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        query: query,
-                        variables: variables
-                    })
-                };
-                
-                // Fetch data dari Anilist API
-                fetch('https://graphql.anilist.co', options)
-                    .then(response => response.json())
-                    .then(data => {
-                        loading.style.display = 'none';
-                        
-                        if (data.errors) {
-                            preview.innerHTML = `<p style="color: red;">Error: ${data.errors[0].message}</p>`;
-                            return;
-                        }
-                        
-                        const media = data.data.Media;
-                        
-                        // Tampilkan info hasil
-                        document.getElementById('resultTitle').textContent = media.title.romaji || 'N/A';
-                        document.getElementById('resultFormat').textContent = media.format || 'N/A';
-                        document.getElementById('resultStatus').textContent = media.status || 'N/A';
-                        resultContainer.style.display = 'block';
-                        
-                        // Format data untuk output
-                        const title = media.title.romaji || 'N/A';
-                        const titleSynonyms = media.synonyms ? media.synonyms.join(', ') : 'N/A';
-                        const titleJapanese = media.title.native || 'N/A';
-                        const titleEnglish = media.title.english || 'N/A';
-                        const titleRomaji = media.title.romaji || 'N/A';
-                        const description = media.description ? media.description.replace(/<br>/g, '') : 'N/A';
-                        const coverImageExtraLarge = media.coverImage.extraLarge || 'N/A';
-                        const genres = media.genres.join(', ') || 'N/A';
-                        
-                        // Format tanggal
-                        const startDate = media.startDate ? 
-                            `${media.startDate.year || 'N/A'}-${media.startDate.month || 'N/A'}-${media.startDate.day || 'N/A'}` : 'N/A';
-                        
-                        const endDate = media.endDate ? 
-                            `${media.endDate.year || 'N/A'}-${media.endDate.month || 'N/A'}-${media.endDate.day || 'N/A'}` : 'N/A';
-                        
-                        // Ambil staff
-                        let staffStory = 'N/A';
-                        let staffIllustration = 'N/A';
-                        let staff = 'N/A';
-                        
-                        if (media.staff && media.staff.edges) {
-                            const staffList = media.staff.edges.map(edge => {
-                                return `${edge.node.name.full} (${edge.node.role})`;
-                            });
-                            
-                            staff = staffList.join(', ');
-                            
-                            // Cari story dan illustration
-                            media.staff.edges.forEach(edge => {
-                                if (edge.node.role.toLowerCase().includes('story')) {
-                                    staffStory = edge.node.name.full;
-                                }
-                                if (edge.node.role.toLowerCase().includes('art') || 
-                                    edge.node.role.toLowerCase().includes('illustration')) {
-                                    staffIllustration = edge.node.name.full;
-                                }
-                            });
-                        }
-                        
-                        const source = media.source || 'N/A';
-                        
-                        // Buat hashtag dari genres
-                        const hashtag = media.genres ? media.genres.map(genre => `#${genre.replace(/\s+/g, '')}`).join(' ') : 'N/A';
-                        
-                        // Generate HTML post
-                        const postHTML = `
+                }
+            `;
+            
+            const variables = { id: parseInt(id) };
+            
+            const response = await fetch('https://graphql.anilist.co', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({ query, variables })
+            });
+            
+            const data = await response.json();
+            
+            if (data.errors) {
+                throw new Error(data.errors[0].message);
+            }
+            
+            return data.data.Media;
+        }
+        
+        // Display Result
+        function displayResult(media) {
+            document.getElementById('resultTitle').textContent = media.title.romaji || 'N/A';
+            document.getElementById('resultFormat').textContent = media.format || 'N/A';
+            document.getElementById('resultStatus').textContent = media.status || 'N/A';
+            resultContainer.style.display = 'block';
+        }
+        
+        // Generate Post HTML
+        function generatePostHTML(media) {
+            // Format data
+            const title = media.title.romaji || 'N/A';
+            const titleSynonyms = media.synonyms && media.synonyms.length > 0 ? media.synonyms.join(', ') : 'N/A';
+            const titleJapanese = media.title.native || 'N/A';
+            const titleEnglish = media.title.english || 'N/A';
+            const titleRomaji = media.title.romaji || 'N/A';
+            const description = media.description ? media.description.replace(/<br>/g, '') : 'N/A';
+            const coverImageExtraLarge = media.coverImage.extraLarge || 'N/A';
+            const genres = media.genres && media.genres.length > 0 ? media.genres.join(', ') : 'N/A';
+            
+            // Format dates
+            const startDate = formatDate(media.startDate);
+            const endDate = formatDate(media.endDate);
+            
+            // Get staff information
+            const { staffStory, staffIllustration, staff } = getStaffInfo(media);
+            
+            const source = media.source || 'N/A';
+            
+            // Create hashtags from genres
+            const hashtag = media.genres && media.genres.length > 0 ? 
+                media.genres.map(genre => `#${genre.replace(/\s+/g, '')}`).join(' ') : 'N/A';
+            
+            // Generate HTML post
+            const postHTML = `
 <!--[ Thumbnail ]-->
 <div class="separator" style="clear: both;"><a href="${coverImageExtraLarge}" style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" height="200" data-original-height="800" data-original-width="600" src="${coverImageExtraLarge}"/></a></div>
 
@@ -441,11 +492,9 @@
 <input id="scInput" onkeyup="searchList()" title="Type in a name" type="text" />
 <div class="bixbox bxcl epcheck" id="clwd">
   <script>
-  /*<![CDATA[*/
     clwd.run('${title}');
-  /*]]>*/
-</script>
-</div>
+  </script>
+  
 <script>
   /*<![CDATA[*/
     const config = {
@@ -472,30 +521,87 @@
     })();
   /*]]>*/
 </script>
-                        `;
-                        
-                        // Tampilkan preview
-                        preview.innerHTML = postHTML;
-                        copyBtn.style.display = 'block';
-                    })
-                    .catch(error => {
-                        loading.style.display = 'none';
-                        preview.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
-                    });
-            });
+  
+</div> 
+            `;
             
-            // Fungsi untuk menyalin kode HTML
-            copyBtn.addEventListener('click', function() {
-                const tempTextArea = document.createElement('textarea');
-                tempTextArea.value = preview.innerHTML;
-                document.body.appendChild(tempTextArea);
-                tempTextArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempTextArea);
+            // Display preview
+            preview.innerHTML = postHTML;
+        }
+        
+        // Helper Functions
+        function formatDate(dateObj) {
+            if (!dateObj) return 'N/A';
+            
+            const year = dateObj.year || 'N/A';
+            const month = dateObj.month || 'N/A';
+            const day = dateObj.day || 'N/A';
+            
+            return `${year}-${month}-${day}`;
+        }
+        
+        function getStaffInfo(media) {
+            let staffStory = 'N/A';
+            let staffIllustration = 'N/A';
+            let staff = 'N/A';
+            
+            if (media.staff && media.staff.edges) {
+                const staffList = media.staff.edges.map(edge => {
+                    return `${edge.node.name.full} (${edge.node.role})`;
+                });
                 
-                alert('Kode HTML berhasil disalin!');
-            });
-        });
+                staff = staffList.join(', ');
+                
+                // Find story and illustration staff
+                media.staff.edges.forEach(edge => {
+                    if (edge.node.role.toLowerCase().includes('story')) {
+                        staffStory = edge.node.name.full;
+                    }
+                    if (edge.node.role.toLowerCase().includes('art') || 
+                        edge.node.role.toLowerCase().includes('illustration')) {
+                        staffIllustration = edge.node.name.full;
+                    }
+                });
+            }
+            
+            return { staffStory, staffIllustration, staff };
+        }
+        
+        function copyHTML() {
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = preview.innerHTML;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+            
+            alert('Kode HTML berhasil disalin!');
+        }
+        
+        function showLoading() {
+            loading.style.display = 'block';
+            preview.innerHTML = '<p>Mengambil data...</p>';
+        }
+        
+        function hideLoading() {
+            loading.style.display = 'none';
+        }
+        
+        function hideResult() {
+            resultContainer.style.display = 'none';
+        }
+        
+        function hideCopyButton() {
+            copyBtn.style.display = 'none';
+        }
+        
+        function showCopyButton() {
+            copyBtn.style.display = 'block';
+        }
+        
+        function showError(error) {
+            preview.innerHTML = `<p style="color: red; padding: 20px; text-align: center;"><i class="fas fa-exclamation-triangle"></i> Error: ${error.message}</p>`;
+        }
     </script>
 </body>
 </html>
